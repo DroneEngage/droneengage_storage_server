@@ -130,7 +130,7 @@ async fn login_pages_api_and_settings() {
         )
         .await;
     assert_eq!((r.status, r.header("location")), (302, Some("/admin/dashboard")));
-    assert!(c.jar.contains_key("connect.sid"));
+    assert!(c.jar.contains_key(droneengage_server_common::web::session::cookie_name()));
 
     let r = c.req("GET", "/admin/dashboard", &[], "").await;
     assert_eq!(r.status, 200);
